@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Drag & Drop Game</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    .drag-item { width: 100px; height: 50px; margin: 10px; padding: 10px; background: lightblue; cursor: grab; display: inline-block; }
+    .drop-zone { width: 120px; height: 60px; margin: 10px; background: lightgray; display: inline-block; vertical-align: top; }
+    h1 { color: #333; }
+  </style>
+</head>
+<body>
+  <h1>Match the Words!</h1>
+  
+  <div id="apple" class="drag-item" draggable="true">Apple</div>
+  <div id="banana" class="drag-item" draggable="true">Banana</div>
+  
+  <div id="zone1" class="drop-zone">Drop here for Apple</div>
+  <div id="zone2" class="drop-zone">Drop here for Banana</div>
+
+  <script>
+    const items = document.querySelectorAll('.drag-item');
+    const zones = document.querySelectorAll('.drop-zone');
+
+    items.forEach(item => {
+      item.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text', e.target.id);
+      });
+    });
+
+    zones.forEach(zone => {
+      zone.addEventListener('dragover', e => e.preventDefault());
+      zone.addEventListener('drop', e => {
+        const id = e.dataTransfer.getData('text');
+        const item = document.getElementById(id);
+        if ((id === "apple" && zone.id === "zone1") || (id === "banana" && zone.id === "zone2")) {
+          zone.appendChild(item);
+          zone.style.background = 'lightgreen';
+        } else {
+          alert('Try again!');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
